@@ -108,3 +108,7 @@ Do not expose Flask's development server directly to the public internet. A publ
 ShopFlow demonstrates a multi-interface business management application with inventory, sales, customer and supplier workflows, reporting, and local data management.
 
 Screenshots and a hosted demo can be added when they are available and safe to share.
+## Application Preview
+
+![ShopFlow Dashboard](dashboard.png)
+
