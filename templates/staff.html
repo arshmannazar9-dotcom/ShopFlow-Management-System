@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Staff & Roles{% endblock %}{% block heading %}Staff & Permissions{% endblock %}
+{% block content %}
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">ACCESS CONTROL</span><h3>Create a staff account</h3></div></div>
+<form method="post" class="form-grid">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<label>Username<input name="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_]+" required></label>
+<label>Password<input name="password" type="password" minlength="10" required></label>
+<label>Role<select name="role" required><option value="cashier">Cashier</option><option value="manager">Manager</option></select></label>
+<div class="form-action"><button class="btn primary">Create account</button></div>
+</form><p class="tip">Use a unique password of at least 10 characters. The primary admin account cannot be disabled here.</p></section>
+<section class="panel"><div class="panel-head"><h3>Accounts</h3></div><div class="table-wrap"><table><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role|title }}</td><td>{{ 'Active' if u.active else 'Disabled' }}</td><td>{{ u.created_at }}</td><td>{% if u.role != 'admin' %}<form method="post" action="{{ url_for('staff_toggle', user_id=u.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn secondary">{{ 'Disable' if u.active else 'Enable' }}</button></form>{% else %}Protected{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Sales & Profit Reports{% endblock %}
+{% block content %}
+<section class="stats">
+  <article class="stat"><span>Today's sales</span><strong>{{ data.sales|money }}</strong></article>
+  <article class="stat"><span>Today's gross profit</span><strong>{{ data.profit|money }}</strong></article>
+  <article class="stat"><span>Today's expenses</span><strong>{{ data.expenses|money }}</strong></article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h3>Monthly Profit Report</h3></div>
+  <form method="get" action="{{ url_for('reports') }}" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0">
+    <label style="display:grid;gap:6px">Select month
+      <input type="month" name="month" value="{{ month }}" required style="padding:10px;border:1px solid #d7deea;border-radius:8px">
+    </label>
+    <button class="btn" type="submit">View Report</button>
+    <a class="btn secondary" href="{{ url_for('monthly_report_pdf', month=month) }}">Download Monthly PDF</a>
+  </form>
+  <div class="stats">
+    <article class="stat"><span>Sales ({{ monthly.sales_count }})</span><strong>{{ monthly.sales_total|money }}</strong></article>
+    <article class="stat"><span>Gross profit</span><strong>{{ monthly.gross_profit|money }}</strong></article>
+    <article class="stat"><span>Expenses</span><strong>{{ monthly.expenses|money }}</strong></article>
+    <article class="stat"><span>Net profit after expenses</span><strong>{{ monthly.net_profit|money }}</strong></article>
+  </div>
+  <p class="tip">Net profit here = recorded gross profit minus expenses recorded in the selected month.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h3>Sales History</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn secondary" href="{{ url_for('export_reports') }}">Export CSV</a>
+      <a class="btn" href="{{ url_for('reports_pdf') }}">Download Sales PDF</a>
+    </div>
+  </div>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Sale ID</th><th>Total</th><th>Gross Profit</th><th>Date</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>#{{ r.id }}</td><td>{{ r.total|money }}</td><td>{{ r.profit|money }}</td><td>{{ r.created_at }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<div class="empty">Sales reports will appear here after your first sale.</div>{% endif %}
+</section>
+<div class="tip">Sales PDF includes the latest 500 sales. Monthly PDF includes all sales and recorded expenses for the selected month. Reports do not change shop records.</div>
+{% endblock %}

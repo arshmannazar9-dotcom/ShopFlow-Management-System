@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Products{% endblock %}{% block heading %}Products & inventory{% endblock %}
+{% block content %}
+{% if current_user and current_user['role'] != 'cashier' %}<section class="panel"><div class="panel-head"><div><span class="eyebrow">CATALOGUE</span><h3>Add a product</h3></div></div>
+<form method="post" class="form-grid"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<label>Product name<input name="name" required placeholder="e.g. Mineral water"></label>
+<label>SKU / Barcode<input name="sku" placeholder="Scan or enter barcode / SKU"></label>
+<label>Selling price (PKR)<input name="price" type="number" min="0" step="0.01" required></label>
+<label>Cost price (PKR)<input name="cost" type="number" min="0" step="0.01" required></label>
+<label>Opening stock<input name="stock" type="number" min="0" step="1" required></label>
+<label>Low-stock alert level<input name="reorder_level" type="number" min="0" step="1" value="5" required></label>
+<div class="form-action"><button class="btn primary">Save product</button></div>
+</form></section>{% else %}<div class="tip">Cashier access is read-only for the product catalogue.</div>{% endif %}
+<section class="panel"><div class="panel-head"><h3>Product list</h3><span class="muted">{{ products|length }} items</span></div>
+{% if products %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>SKU</th><th>Price</th><th>Cost</th><th>Stock</th><th>Alert at</th>{% if current_user and current_user['role'] != 'cashier' %}<th></th>{% endif %}</tr></thead><tbody>{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.sku or '—' }}</td><td>{{ p.price|money }}</td><td>{{ p.cost|money }}</td><td><span class="{% if p.stock < p.reorder_level %}low-stock{% endif %}">{{ p.stock }}</span></td><td>{{ p.reorder_level }}</td>{% if current_user and current_user['role'] != 'cashier' %}<td><form method="post" action="{{ url_for('product_delete', product_id=p.id) }}" onsubmit="return confirm('Delete this product?')"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="link-danger">Delete</button></form></td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No products yet. Add your first product above.</div>{% endif %}
+</section>{% endblock %}

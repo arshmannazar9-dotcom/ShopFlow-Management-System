@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Backup & Restore{% endblock %}{% block heading %}Backup & Restore{% endblock %}
+{% block content %}<section class="panel"><div class="panel-head"><div><span class="eyebrow">DATABASE SAFETY</span><h3>Restore a previous backup</h3></div></div>
+<p class="tip">Restoring replaces the current database with the selected backup. ShopFlow automatically creates a fresh backup of the current database immediately before restoring.</p>
+{% if backups %}<form method="post" class="form-grid" onsubmit="return confirm('Restore this backup? The current database will be replaced after a safety backup is created.')"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><label class="wide">Backup file<select name="backup_name" required>{% for b in backups %}<option value="{{ b }}">{{ b }}</option>{% endfor %}</select></label><div class="form-action"><button class="btn primary">Restore selected backup</button></div></form>{% else %}<div class="empty">No backups found in the backups folder.</div>{% endif %}
+</section>{% endblock %}

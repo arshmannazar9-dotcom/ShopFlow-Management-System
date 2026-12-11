@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Stock Control{% endblock %}{% block heading %}Stock Control{% endblock %}
+{% block content %}
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">INVENTORY ADJUSTMENT</span><h3>Correct stock with a recorded reason</h3></div></div>
+<form method="post" class="form-grid"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<label>Product<select name="product_id" required><option value="">Select product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} · Current {{ p.stock }} · {{ p.sku or 'No barcode' }}</option>{% endfor %}</select></label>
+<label>Change (+ add / − remove)<input name="quantity_change" type="number" step="1" required placeholder="e.g. 5 or -2"></label>
+<label>Reason<select name="reason" required><option value="">Choose reason</option><option>Stock count correction</option><option>Damaged goods</option><option>Expired goods</option><option>Opening balance correction</option><option>Other</option></select></label>
+<label>Reference / note<input name="reference" maxlength="200"></label><div class="form-action"><button class="btn primary">Save adjustment</button></div></form>
+<p class="tip">Every adjustment is recorded with the signed-in username and time. Stock cannot be reduced below zero.</p></section>
+<section class="panel"><div class="panel-head"><h3>Recent stock movements</h3></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Change</th><th>Reason</th><th>Reference</th><th>By</th></tr></thead><tbody>{% for m in movements %}<tr><td>{{ m.created_at }}</td><td>{{ m.product_name }}</td><td>{{ '+' if m.quantity_change > 0 else '' }}{{ m.quantity_change }}</td><td>{{ m.reason }}</td><td>{{ m.reference or '—' }}</td><td>{{ m.username or 'System' }}</td></tr>{% else %}<tr><td colspan="6">No stock adjustments recorded.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

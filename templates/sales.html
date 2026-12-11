@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}New sale{% endblock %}{% block heading %}Create a sale{% endblock %}
+{% block content %}<section class="panel"><div class="panel-head"><div><span class="eyebrow">CHECKOUT</span><h3>Sale details</h3></div></div>
+{% if products %}<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><label class="customer-select">Customer<select name="customer_id"><option value="">Walk-in customer</option>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}{% if c.pending_balance > 0 %} · Due {{ c.pending_balance|money }}{% endif %}</option>{% endfor %}</select></label>
+<label class="customer-select">Barcode / SKU scanner<input id="barcode-scan" autocomplete="off" placeholder="Scan barcode here, then press Enter"></label>
+<div id="sale-lines"><div class="sale-line"><label>Product<select name="product_id" required>{% for p in products %}<option value="{{ p.id }}" data-sku="{{ p.sku or '' }}">{{ p.name }} · {{ p.price|money }} · Stock {{ p.stock }}</option>{% endfor %}</select></label><label>Quantity<input type="number" name="quantity" value="1" min="1" required></label></div></div>
+<label class="paid-input">Amount received now (Rs.)<input name="amount_paid" type="number" min="0" step="0.01" placeholder="Leave blank for full payment"></label><p class="tip">To record a pending balance, select a saved customer and enter the amount received. Leave blank to mark the sale fully paid. Walk-in sales must be paid in full.</p>
+<div class="sale-actions"><button type="button" class="btn secondary" onclick="addLine()">＋ Add another item</button><button class="btn primary">Complete sale</button></div></form>
+<script>
+function addLine(){const first=document.querySelector('.sale-line');const clone=first.cloneNode(true);clone.querySelector('input').value=1;document.getElementById('sale-lines').appendChild(clone);}
+const scan=document.getElementById('barcode-scan');
+if(scan){scan.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();const code=scan.value.trim().toLowerCase();if(!code)return;const selects=[...document.querySelectorAll('select[name="product_id"]')];let found=false;for(const sel of selects){const opt=[...sel.options].find(o=>(o.dataset.sku||'').trim().toLowerCase()===code);if(opt){sel.value=opt.value;found=true;break;}}if(found){scan.value='';const qty=document.querySelector('#sale-lines .sale-line:last-child input[name="quantity"]');if(qty)qty.focus();}else{alert('Barcode / SKU not found. Check the product code.');scan.select();}});}
+</script>
+{% else %}<div class="empty">Add at least one product before creating a sale. <a href="{{ url_for('products') }}">Go to products →</a></div>{% endif %}
+</section>{% endblock %}

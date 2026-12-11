@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if mode == "setup" %}Create Admin{% else %}Admin Login{% endif %} | ShopFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="#"><span class="brand-mark">S</span><span>ShopFlow<small>MANAGEMENT</small></span></a>
+    <span class="eyebrow">{% if mode == "setup" %}FIRST-TIME SETUP{% else %}SECURE ADMIN ACCESS{% endif %}</span>
+    <h1>{% if mode == "setup" %}Create your admin account{% else %}Welcome back{% endif %}</h1>
+    <p class="auth-subtitle">
+      {% if mode == "setup" %}Set a strong password for the admin account. Your password is stored as a secure hash.{% else %}Sign in to manage your shop workspace.{% endif %}
+    </p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    <form method="post" class="auth-form"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label>Username
+        <input name="username" type="text" value="admin" autocomplete="username" required {% if mode == "setup" %}readonly{% endif %}>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="{% if mode == 'setup' %}new-password{% else %}current-password{% endif %}" required {% if mode == "setup" %}minlength="10"{% endif %}>
+      </label>
+      {% if mode == "setup" %}
+      <label>Confirm password
+        <input name="confirm_password" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      {% endif %}
+      <button class="btn primary auth-submit" type="submit">{% if mode == "setup" %}Create admin account{% else %}Sign in{% endif %}</button>
+    </form>
+    {% if mode == "login" %}
+      <p class="auth-foot">Forgot your password? Ask the system administrator to reset the local admin account.</p>
+    {% else %}
+      <p class="auth-foot">Username is fixed as <strong>admin</strong>. Choose a password with at least 10 characters.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShopFlow{% endblock %} | Shop Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span><span>ShopFlow<small>MANAGEMENT</small></span></a>
+    <nav>
+      <a href="{{ url_for('index') }}">▦ <span>Dashboard</span></a>
+      <a href="{{ url_for('products') }}">▣ <span>Products</span></a>
+      {% if current_user and current_user['role'] != 'cashier' %}<a href="{{ url_for('inventory') }}">▤ <span>Stock Control</span></a>{% endif %}
+      <a href="{{ url_for('sales') }}">↗ <span>New Sale</span></a>
+      <a href="{{ url_for('customers') }}">♙ <span>Customers</span></a>
+      {% if current_user and current_user['role'] != 'cashier' %}
+      <a href="{{ url_for('suppliers') }}">♧ <span>Suppliers</span></a>
+      <a href="{{ url_for('purchases') }}">▣ <span>Purchases</span></a>
+      <a href="{{ url_for('expenses') }}">▤ <span>Expenses</span></a>
+      {% endif %}
+      <a href="{{ url_for('reports') }}">▥ <span>Reports</span></a>
+      {% if current_user and current_user['role'] == 'admin' %}
+      <a href="{{ url_for('staff') }}">♙ <span>Staff & Roles</span></a>
+      <a href="{{ url_for('audit') }}">☷ <span>Audit Log</span></a>
+      <a href="{{ url_for('backup_restore') }}">↺ <span>Backup Restore</span></a>
+      {% endif %}
+    </nav>
+    <div class="side-note">LOCAL BUSINESS<br><strong>Control Center</strong></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">BUSINESS OVERVIEW</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div>
+      <div class="account-area">
+        <span class="today">● {{ current_user["username"] if current_user else "Admin" }} · {{ current_user["role"]|title if current_user else "Admin" }}</span>
+        {% if current_user and current_user['role'] != 'cashier' %}<form method="post" action="{{ url_for('backup_create') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn secondary" type="submit">Create backup</button></form>{% endif %}
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn secondary logout-btn" type="submit">Log out</button></form>
+      </div>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>ShopFlow · Desktop + Web · Local database</footer>
+  </main>
+</div>
+</body>
+</html>
