@@ -110,4 +110,4 @@ ShopFlow demonstrates a multi-interface business management application with inv
 Screenshots and a hosted demo can be added when they are available and safe to share.
 ## Application Preview
 
-![ShopFlow Dashboard](Screenshot 2026-12-11 195118.png)
+![ShopFlow Dashboard](dashboard.png)
