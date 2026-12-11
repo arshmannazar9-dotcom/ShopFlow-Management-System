@@ -1,0 +1,14 @@
+SHOPFLOW - COMPLETE SUPPLIER + PURCHASE UPDATE
+
+This archive contains the complete application code with Supplier Management and Purchase Management integrated.
+It intentionally does NOT contain shop.db, backups, or .flask_secret.
+
+INSTALL:
+1. Stop the running app (PowerShell: Ctrl+C).
+2. Extract this ZIP into your EXISTING inner project folder:
+   Shop_Management_System_Desktop_Web\Shop_Management_System
+3. When Windows asks whether to replace files, choose Replace the files in the destination.
+4. Do NOT delete, rename, or replace shop.db, the backups folder, or .flask_secret.
+5. Start the app from that folder with: python web_app.py
+
+The database migration creates new supplier/purchase tables additively when the app starts. Existing customer, sales, product, and expense records are retained.

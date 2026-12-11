@@ -1,0 +1,38 @@
+SHOPFLOW CONSOLIDATED UPDATE — INSTALLATION
+
+IMPORTANT
+1. Stop the running web app with Ctrl+C.
+2. Create a fresh backup from the dashboard before updating.
+3. Keep the existing shop.db, .flask_secret, and backups folder.
+4. Extract this ZIP to a NEW folder first. Do not delete your current project.
+5. Double-click INSTALL_UPDATE.bat inside the extracted ShopFlow_Final_Update folder. It copies the code folders/files into your existing inner Shop_Management_System folder.
+6. The installer does NOT replace shop.db, .flask_secret, or the backups folder. If your project is in a different location, it will ask for the full folder path.
+7. In PowerShell, run:
+   cd "$HOME\Downloads\Shop_Management_System_Desktop_Web\Shop_Management_System"
+   python -m pip install -r requirements.txt
+   python web_app.py
+8. Open http://127.0.0.1:5000 and sign in with your existing admin account.
+
+NEW FEATURES
+- Admin, Manager and Cashier roles (existing admin account is preserved as Admin).
+- Staff account creation and enable/disable controls (Admin only).
+- CSRF token checks on authenticated POST actions.
+- Audit log of successful state-changing web actions.
+- Stock adjustments with reason and movement history.
+- Per-product low-stock alert threshold.
+- Barcode/SKU scanner input on web checkout (USB/Bluetooth scanners that type as a keyboard are supported).
+- Backup restore page. A safety backup is created before restore.
+- Desktop app sign-in using the same user accounts, plus supplier and purchase screens.
+- Password recovery utility: python reset_user_password.py
+
+ROLE SUMMARY
+- Admin: all modules, staff, audit and backup restore.
+- Manager: shop operations, inventory, reports and backups; no user administration or restore.
+- Cashier: checkout, customer lookup/creation, products read-only and reports; no purchases, supplier, expenses, staff or backup management.
+
+SAFETY
+- Keep shop.db, .flask_secret and backups private.
+- Keep a separate copy of backups on another drive.
+- Do not expose Flask's development server directly to the public internet.
+- Barcode support uses the product SKU field; set each product's SKU to its barcode value.
+- This is a consolidated release candidate, not a security certification. Before commercial public deployment, arrange HTTPS, a production WSGI host/reverse proxy, secure server configuration, and independent security and business-workflow testing.

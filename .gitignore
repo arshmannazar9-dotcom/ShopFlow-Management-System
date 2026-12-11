@@ -1,21 +1,23 @@
-# Python
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
+*.pyo
 .pytest_cache/
+.mypy_cache/
 
 # Virtual environments
-venv/
 .venv/
+venv/
 env/
 
-# Secrets and credentials
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
 .flask_secret
 secret_key*
 
-# Databases and backups
+# Databases and backups (may contain private shop/customer data)
 *.db
 *.sqlite
 *.sqlite3
