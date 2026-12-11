@@ -1,29 +1,70 @@
 # ShopFlow — Shop Management System
 
-ShopFlow is a Python Flask and SQLite shop-management project with a Windows desktop interface. The web and desktop applications use the same local database.
+A Python-based shop management application featuring a Flask web interface, a Windows desktop interface, and a shared SQLite database.
+
+Built as a portfolio project to demonstrate practical software development, business workflows, inventory management, sales processing, and reporting.
+
+> **Project Status:** Portfolio and source-code release. This repository is not a hosted live service or a security certification.
 
 ## Features
 
-- Dashboard, sales analytics and low-stock alerts
-- Product inventory, SKU/barcode lookup and stock adjustments
-- Sales, customer balances, payments and invoices
+### Dashboard & Inventory
+- Business dashboard with sales summaries
+- Product inventory and stock tracking
+- SKU/barcode lookup support
+- Stock adjustments and tracking
+- Low-stock alerts
+
+### Sales & Customers
+- Sales entry and invoice generation
 - Customer profiles and purchase history
-- Supplier profiles, stock purchases and supplier balances
-- Expenses, sales reports and monthly profit reports
+- Partial payments and pending balances
+- Payment collection and customer-wise sales
+
+### Suppliers & Purchases
+- Supplier profiles and purchase history
+- Stock purchases that update inventory
+- Supplier balances and payment records
+- Purchase invoices
+
+### Reports & Administration
+- Sales and monthly profit reports
 - PDF and CSV report exports
-- Admin, Manager and Cashier roles
-- CSRF checks for authenticated web POST actions
-- Audit log and database backup/restore tools
-- Windows desktop application with shared sign-in
+- Expense tracking
+- Admin, Manager, and Cashier roles
+- Audit logs
+- Database backup and restore tools
+
+## Technology Stack
+
+- **Language:** Python
+- **Web Framework:** Flask
+- **Database:** SQLite
+- **Frontend:** HTML, CSS, JavaScript
+- **PDF Generation:** ReportLab
+
+## Project Structure
+
+```text
+ShopFlow/
+├── shop_core/       # Database, business logic and backup modules
+├── static/          # CSS and frontend assets
+├── templates/       # HTML templates
+├── web_app.py       # Flask web application
+├── desktop_app.py   # Windows desktop application
+├── requirements.txt
+├── .env.example
+└── README.md
+```
 
 ## Requirements
 
-- Windows 10/11 (for the desktop interface)
 - Python 3.11 or newer
+- Windows 10/11 for the desktop interface
 
-## Run locally
+## Run the Web Application
 
-Open PowerShell in this folder and run:
+Open PowerShell in the project folder:
 
 ```powershell
 py -m venv .venv
@@ -33,22 +74,37 @@ pip install -r requirements.txt
 python web_app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser. To launch the desktop interface, open another PowerShell window in this folder and run:
+Open this address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Run the Desktop Application
+
+With dependencies installed, open another PowerShell window in the project folder:
 
 ```powershell
 python desktop_app.py
 ```
 
-The initial administrator account is created through the application's setup flow. Desktop sign-in uses the same accounts.
+The desktop and web applications use the same local database. The initial administrator account is created through the application's setup flow.
 
-## Configuration
+## Configuration & Data Safety
 
-`.env.example` contains placeholders only. Set a strong, unique `SHOPFLOW_SECRET_KEY` as an environment variable for deployment. Never commit a real `.env` file, `.flask_secret`, database, backups, customer records, or credentials.
+- `.env.example` contains placeholder values only.
+- Configure a strong, unique `SHOPFLOW_SECRET_KEY` through an environment variable when preparing a deployment.
+- Never commit real `.env` files, `.flask_secret`, `shop.db`, database backups, customer records, or credentials.
+- Keep private business data and backups in a secure location.
 
-## Data and backups
+## Security & Deployment
 
-The application creates its local SQLite database (`shop.db`) and stores backups in `backups/`. These are intentionally excluded from this GitHub source package. Keep your own secure backups outside the repository.
+This repository is intended for source-code review and portfolio presentation.
 
-## Security and deployment
+Do not expose Flask's development server directly to the public internet. A public deployment requires a production WSGI server, HTTPS, secure environment configuration, hosting hardening, monitoring, a tested backup and recovery plan, and independent security testing.
 
-This repository is a portfolio/source-code release, not a security certification or a production deployment. Do not expose Flask's development server directly to the public internet. A public deployment requires a production WSGI server, HTTPS, secure environment configuration, hosting hardening, monitoring, backup procedures and independent security/workflow testing.
+## Portfolio
+
+ShopFlow demonstrates a multi-interface business management application with inventory, sales, customer and supplier workflows, reporting, and local data management.
+
+Screenshots and a hosted demo can be added when they are available and safe to share.
